@@ -1,0 +1,29 @@
+{
+  "index_patterns": ["ci_logs"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "log_id": { "type": "keyword" },
+        "job_id": { "type": "keyword" },
+        "run_id": { "type": "keyword" },
+        "raw_log": { "type": "text" },
+        "error_signature": { "type": "keyword" },
+        "stack_trace": { "type": "text" },
+        "log_level": { "type": "keyword" },
+        "test_name": { "type": "keyword" },
+        "timestamp": { "type": "date" },
+        "chunk_index": { "type": "integer" },
+        "embedding": {
+          "type": "dense_vector",
+          "dims": 384,
+          "index": true,
+          "similarity": "cosine"
+        }
+      }
+    }
+  }
+}

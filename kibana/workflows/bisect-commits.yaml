@@ -1,0 +1,51 @@
+# =============================================================================
+# Workflow: Bisect Commits
+# Category: surgeon/ci
+#
+# Bisects a range of commits to find which one introduced a CI failure.
+# Uses ES|QL to correlate failures with commits, then outputs a narrowed range.
+#
+# Author: Surgeon
+# =============================================================================
+version: '1'
+name: Bisect Commits
+enabled: true
+
+triggers:
+  - type: manual
+
+inputs:
+  - name: job_id
+    type: string
+    required: true
+  - name: good_commit
+    type: string
+    required: true
+  - name: bad_commit
+    type: string
+    required: true
+
+consts:
+  # CI API base URL - configure for your provider (GitHub Actions, Jenkins, etc.)
+  ci_api_url: "https://api.github.com"
+
+steps:
+  - name: get_commit_range
+    type: elasticsearch.esql.query
+    with:
+      format: json
+      query: |
+        FROM ci_runs
+        | WHERE status == "failed" AND job_id == "{{ inputs.job_id }}"
+        | WHERE commit_sha >= "{{ inputs.good_commit }}" AND commit_sha <= "{{ inputs.bad_commit }}"
+        | SORT started_at ASC
+        | KEEP commit_sha, started_at, failure_reason
+        | LIMIT 50
+
+  - name: report_midpoint
+    type: console
+    with:
+      message: |
+        Commit range: {{ inputs.good_commit }}..{{ inputs.bad_commit }}
+        Found {{ steps.get_commit_range.output.values | size }} failing commits.
+        Suggest testing midpoint commit for bisection.

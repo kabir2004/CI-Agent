@@ -1,0 +1,11 @@
+{
+  "id": "surgeon.search_ci_logs",
+  "type": "index_search",
+  "name": "Search CI Logs",
+  "description": "Search CI job logs by natural language. Use when you need to find logs for a failing job, extract error messages, stack traces, or search for specific error patterns. Scoped to ci_logs index. Returns raw log chunks, error signatures, and stack traces. Use this first to retrieve failing job logs before analyzing.",
+  "tags": ["surgeon", "ci", "search", "logs"],
+  "labels": ["ci", "retrieval"],
+  "configuration": {
+    "pattern": "ci_logs"
+  }
+}

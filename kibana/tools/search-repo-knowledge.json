@@ -1,0 +1,11 @@
+{
+  "id": "surgeon.search_repo_knowledge",
+  "type": "index_search",
+  "name": "Search Runbooks and Postmortems",
+  "description": "Search internal runbooks, postmortems, and documentation. Use when you need troubleshooting steps, known fix procedures, or context from past incident writeups. Scoped to repo_knowledge index. Returns relevant doc snippets. Use when similar failures suggest a known fix or runbook exists.",
+  "tags": ["surgeon", "repo", "runbook", "postmortem"],
+  "labels": ["ci", "retrieval", "knowledge"],
+  "configuration": {
+    "pattern": "repo_knowledge"
+  }
+}

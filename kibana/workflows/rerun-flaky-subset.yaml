@@ -1,0 +1,46 @@
+# =============================================================================
+# Workflow: Rerun Flaky Test Subset
+# Category: surgeon/ci
+#
+# Identifies suspected flaky tests from failure logs and triggers a rerun
+# with only those tests. Reduces noise from full pipeline reruns.
+#
+# Author: Surgeon
+# =============================================================================
+version: '1'
+name: Rerun Flaky Subset
+enabled: true
+
+triggers:
+  - type: manual
+
+inputs:
+  - name: job_id
+    type: string
+    required: true
+  - name: test_names
+    type: array
+    required: false
+
+consts:
+  ci_api_url: "https://api.github.com"
+
+steps:
+  - name: get_failing_tests
+    type: elasticsearch.esql.query
+    with:
+      format: json
+      query: |
+        FROM ci_logs
+        | WHERE job_id == "{{ inputs.job_id }}" AND test_name != null
+        | STATS cnt = COUNT(*) BY test_name
+        | SORT cnt DESC
+        | LIMIT 10
+
+  - name: report_tests
+    type: console
+    with:
+      message: |
+        Suspected flaky tests for job {{ inputs.job_id }}:
+        {{ steps.get_failing_tests.output.values | json }}
+        Trigger rerun with these tests only via CI API.

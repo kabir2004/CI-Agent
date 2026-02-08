@@ -1,0 +1,11 @@
+{
+  "id": "surgeon.search_similar_failures",
+  "type": "index_search",
+  "name": "Search Similar Historical Failures",
+  "description": "Hybrid (semantic + keyword) search for historically similar CI failures. Use when you have an error signature or stack trace and want to find past incidents with the same or similar failure pattern. Scoped to ci_logs. Returns similar log chunks ranked by relevance. Use after extracting error signature from the failing job to find how similar issues were diagnosed or fixed.",
+  "tags": ["surgeon", "ci", "search", "similar", "hybrid"],
+  "labels": ["ci", "retrieval", "similarity"],
+  "configuration": {
+    "pattern": "ci_logs"
+  }
+}

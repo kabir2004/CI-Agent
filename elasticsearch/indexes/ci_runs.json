@@ -1,0 +1,32 @@
+{
+  "index_patterns": ["ci_runs"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "run_id": { "type": "keyword" },
+        "job_id": { "type": "keyword" },
+        "pipeline_id": { "type": "keyword" },
+        "status": { "type": "keyword" },
+        "branch": { "type": "keyword" },
+        "commit_sha": { "type": "keyword" },
+        "commit_message": { "type": "text" },
+        "author": { "type": "keyword" },
+        "runner": { "type": "keyword" },
+        "runner_os": { "type": "keyword" },
+        "started_at": { "type": "date" },
+        "finished_at": { "type": "date" },
+        "duration_ms": { "type": "long" },
+        "pipeline_url": { "type": "keyword", "index": false },
+        "job_url": { "type": "keyword", "index": false },
+        "changed_files": { "type": "keyword" },
+        "changed_packages": { "type": "keyword" },
+        "error_summary": { "type": "text" },
+        "failure_reason": { "type": "keyword" }
+      }
+    }
+  }
+}

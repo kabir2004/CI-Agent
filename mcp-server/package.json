@@ -1,0 +1,7 @@
+{
+  "name": "surgeon-mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MCP server for Surgeon CI agent - GitHub and Slack actions",
+  "main": "index.js"
+}

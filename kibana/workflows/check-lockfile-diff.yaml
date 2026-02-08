@@ -1,0 +1,44 @@
+# =============================================================================
+# Workflow: Check Lockfile Diff
+# Category: surgeon/ci
+#
+# Compares package changes between passing and failing commits.
+# Uses ES|QL to find dependency changes that correlate with failures.
+#
+# Author: Surgeon
+# =============================================================================
+version: '1'
+name: Check Lockfile Diff
+enabled: true
+
+triggers:
+  - type: manual
+
+inputs:
+  - name: error_signature
+    type: string
+    required: true
+  - name: days_back
+    type: integer
+    default: 7
+
+steps:
+  - name: dependency_changes
+    type: elasticsearch.esql.query
+    with:
+      format: json
+      query: |
+        FROM ci_runs
+        | WHERE status == "failed" AND started_at >= NOW() - {{ inputs.days_back }} day
+        | WHERE changed_packages != null
+        | MV_EXPAND changed_packages
+        | STATS failure_count = COUNT(*), last_seen = MAX(started_at) BY changed_packages
+        | SORT failure_count DESC
+        | LIMIT 15
+
+  - name: report
+    type: console
+    with:
+      message: |
+        Top packages changed in failing runs (last {{ inputs.days_back }} days):
+        {{ steps.dependency_changes.output.values | json }}

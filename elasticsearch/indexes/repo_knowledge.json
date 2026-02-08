@@ -1,0 +1,26 @@
+{
+  "index_patterns": ["repo_knowledge"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "doc_id": { "type": "keyword" },
+        "title": { "type": "text" },
+        "content": { "type": "text" },
+        "doc_type": { "type": "keyword" },
+        "tags": { "type": "keyword" },
+        "source_url": { "type": "keyword", "index": false },
+        "updated_at": { "type": "date" },
+        "embedding": {
+          "type": "dense_vector",
+          "dims": 384,
+          "index": true,
+          "similarity": "cosine"
+        }
+      }
+    }
+  }
+}
